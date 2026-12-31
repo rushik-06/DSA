@@ -4,19 +4,17 @@ public:
         int n = nums.size();
         int left = 0;
         int right = n-1;
-        int maxwater = 0;
+        int maxWater = 0;
         while(left<right){
-            int water = abs(right-left) * (min(nums[left],nums[right]));
+            int currWater = (right-left)*min(nums[left],nums[right]);
+            maxWater = max(maxWater,currWater);
             if(nums[left]>nums[right]){
                 right--;
             }
             else{
                 left++;
             }
-            if(water>maxwater){
-                maxwater = water;
-            }
         }
-        return maxwater;
+        return maxWater;
     }
 };
